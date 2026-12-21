@@ -750,18 +750,6 @@ def configure_runtime_warning_filters() -> None:
     # gate failures or explicit script validation errors.
     warnings.filterwarnings(
         "ignore",
-        message=r".*'penalty' was deprecated in version 1\.8.*",
-        category=FutureWarning,
-        module=r"sklearn\.linear_model\._logistic",
-    )
-    warnings.filterwarnings(
-        "ignore",
-        message=r"Inconsistent values: penalty=.*l1_ratio=.*",
-        category=UserWarning,
-        module=r"sklearn\.linear_model\._logistic",
-    )
-    warnings.filterwarnings(
-        "ignore",
         message=r".*Could not find the number of physical cores.*",
         category=UserWarning,
         module=r"joblib\.externals\.loky\.backend\.context",
@@ -1845,6 +1833,17 @@ def _apply_xgb_scale_pos_weight(estimator: BaseEstimator, y: np.ndarray) -> None
             clf.set_params(scale_pos_weight=float(n_neg) / float(n_pos))
 
 
+def _logistic_regularization(l1_ratio: float) -> Dict[str, Any]:
+    """scikit-learn 1.8 switched to l1_ratio alone and 1.10 removed penalty."""
+    import sklearn
+
+    if tuple(map(int, sklearn.__version__.split(".")[:2])) >= (1, 8):
+        return {"l1_ratio": l1_ratio}
+    if l1_ratio == 1.0:
+        return {"penalty": "l1"}
+    return {"penalty": "elasticnet", "l1_ratio": l1_ratio}
+
+
 def feature_stability_frequency(
     X_train: pd.DataFrame,
     y_train: np.ndarray,
@@ -1897,7 +1896,7 @@ def feature_stability_frequency(
         y_sub = y[idx]
         try:
             model = LogisticRegression(
-                penalty="l1",
+                **_logistic_regularization(1.0),
                 solver="liblinear",
                 C=0.3,
                 class_weight="balanced",
@@ -2908,7 +2907,7 @@ def _build_estimator_for_family(
                 (
                     "clf",
                     LogisticRegression(
-                        penalty="l1",
+                        **_logistic_regularization(1.0),
                         solver="liblinear",
                         C=float(params["C"]),
                         max_iter=6000,
@@ -2926,7 +2925,6 @@ def _build_estimator_for_family(
                 (
                     "clf",
                     LogisticRegression(
-                        penalty="l2",
                         solver="liblinear",
                         C=float(params["C"]),
                         max_iter=6000,
@@ -2944,10 +2942,9 @@ def _build_estimator_for_family(
                 (
                     "clf",
                     LogisticRegression(
-                        penalty="elasticnet",
                         solver="saga",
                         C=float(params["C"]),
-                        l1_ratio=float(params["l1_ratio"]),
+                        **_logistic_regularization(float(params["l1_ratio"])),
                         max_iter=8000,
                         class_weight=class_weight,
                         random_state=seed,
@@ -3544,7 +3541,6 @@ def build_ensemble_candidates(
 
     if "stacking" in requested_ensembles:
         meta_learner = LogisticRegression(
-            penalty="l2",
             C=1.0,
             solver="lbfgs",
             max_iter=3000,
