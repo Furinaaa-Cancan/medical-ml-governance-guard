@@ -253,7 +253,7 @@ re-enter the external-audit hybrid.
 
 ### Provenance for Amendment 2
 
-- W25 aggregate: `docs/diagnostics/W25_hybrid_aggregate.md`
+- W25 aggregate: `docs/diagnostics/04-waves-25-31/W25_hybrid_aggregate.md`
   (commit `91cba4c`)
 - 8 case study reports: `docs/diagnostics/W25_hybrid_phase*_case*.md`
 
@@ -265,7 +265,7 @@ User-framed as the missing test on 2026-05-17 in conversation:
 "33 个门控的硬指标 + NC 同行评审 RAG 结合然后对真实文章去找问题…
 这个是我们真实要处理的".
 
-The W24 case-study aggregate (`docs/diagnostics/W24_aggregate.md`,
+The W24 case-study aggregate (`docs/diagnostics/03-waves-22-24/W24_aggregate.md`,
 commit `63d4a54`) demonstrated 53% recall on real reviewer concerns
 using only the RAG layer. This spec extends that frame to include the
 hard layers and measures the hybrid uplift that would justify the

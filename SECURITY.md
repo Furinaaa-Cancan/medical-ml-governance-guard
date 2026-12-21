@@ -52,6 +52,19 @@ We aim to:
 - **Branch protection on `main`**: per-commit CI required; recommended you don't merge red CI builds.
 - **CODEOWNERS** on `references/` and `scripts/rag/` requires maintainer review.
 
+## Run evidence trust boundary
+
+The maintainer confirmed model (ii) in #25. An agent may edit report files but
+must not have access to the orchestrator's run key. The orchestrator holds
+`MLGG_RUN_KEY` in its process environment. Do not persist it, log it, or
+pass it to the untrusted agent. Report verification depends on this separation.
+
+A party that can read the orchestrator's environment or memory or control the
+host is outside this model. Deployments needing that protection require a
+separately isolated trust service. Publication signing is a separate operator
+decision. Follow [signer onboarding](references/attestation/ONBOARDING.md)
+before claiming publication-grade results. No real signer is shipped.
+
 ## Known limitations and unfixed risks
 
 We are transparent about open weaknesses (these are documented in `references/retrieval_eval/MLGG-Bench-v1.0.2/INDEPENDENT_REVIEW.md`):

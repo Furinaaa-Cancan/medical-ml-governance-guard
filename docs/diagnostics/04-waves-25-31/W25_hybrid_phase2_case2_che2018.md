@@ -2,7 +2,7 @@
 
 **Phase**: Hybrid v1 validation, Phase 2 case study #2 of 7
 **Spec**: `references/benchmark/hybrid_v1_spec.md` (commit `201eef1`)
-**Precedent**: Phase 1 case 1 (`docs/diagnostics/W25_hybrid_phase1_case1_yan2020_covid.md`, commit `db1d7e0`)
+**Precedent**: Phase 1 case 1 (`docs/diagnostics/04-waves-25-31/W25_hybrid_phase1_case1_yan2020_covid.md`, commit `db1d7e0`)
 **Target paper**: Che Z, Purushotham S, Cho K, Sontag D, Liu Y. *Recurrent Neural Networks for Multivariate Time Series with Missing Values.* Scientific Reports 8:6085 (2018). DOI `10.1038/s41598-018-24271-9`.
 **Code under test**: https://github.com/PeterChe1990/GRU-D (cloned to `/tmp/W25_p2_che`, 1,202 LoC across 7 `.py` files + 3 `.ipynb`)
 **Metadata card**: `references/case-studies/specialist_journals/other/che_2018_grud_missing_values/metadata.json`

@@ -3,7 +3,7 @@
 **Date**: 2026-05-18
 **Wave**: W28-V1 — verifying the W26-R1 (`adaptive_top_k`) + W27-R1 (`dedup_by_code`) knobs actually reduce over-flag on the case study that motivated them (Johnson 2017, MLHC reproducibility paper — a methodology-demonstration "clean" target).
 
-**Cross-refs**: original case in `docs/diagnostics/W25_hybrid_phase2_case4_johnson2017.md` (commit `91cba4c` aggregate); knob commits `8aa9320` (W26-R1) + `5c68530` (W27-R1).
+**Cross-refs**: original case in `docs/diagnostics/04-waves-25-31/W25_hybrid_phase2_case4_johnson2017.md` (commit `91cba4c` aggregate); knob commits `8aa9320` (W26-R1) + `5c68530` (W27-R1).
 
 ---
 

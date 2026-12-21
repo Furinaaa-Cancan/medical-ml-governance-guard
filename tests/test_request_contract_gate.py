@@ -1652,3 +1652,22 @@ class TestReportPathSandbox:
         finally:
             import shutil
             shutil.rmtree(outside_root, ignore_errors=True)
+
+
+def test_temporal_columns_request_to_dag(tmp_path):
+    from run_dag_pipeline import _gate_specific_extras
+
+    # Keep the cross-run tier ledger private to this test.
+    (tmp_path / ".git").mkdir()
+    path = _make_minimal_request(tmp_path)
+    request = json.loads(path.read_text())
+    for i, cols in enumerate([["lab_at", " scan_at "], "lab_at", ["event_time"], ["a,b"], [], [None]]):
+        request["temporal_feature_cols"] = cols
+        path.write_text(json.dumps(request))
+        report = _run_gate(path, tmp_path / f"report-{i}.json")
+        if i == 0:
+            assert report["status"] == "pass"
+            normalized = report["normalized_request"]
+            assert _gate_specific_extras("leakage_gate", normalized, {}) == ["--temporal-feature-cols=lab_at,scan_at"]
+        else:
+            assert "invalid_temporal_feature_cols" in {f["code"] for f in report["failures"]}

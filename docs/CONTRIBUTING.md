@@ -49,7 +49,7 @@ If you want the old behaviour (block the push on *any* ruff red in `scripts/`, e
 MLGG_PRE_PUSH_STRICT=1 git push
 ```
 
-**Why we narrowed the default**: W19-E4 measured PD-02 ("unbreaker" cascade — local hook forces `--no-verify`, then CI fails, then a fix-forward commit lands on top) at **12.20 / 100 commits post-W13, 8x the pre-W13 baseline** (1.56). Diagnostic: [`docs/diagnostics/W19_E4_process_debt_metrics.md`](diagnostics/W19_E4_process_debt_metrics.md). Root cause was structural, not behavioural: tree-wide ruff in pre-push meant any sibling-introduced red blocked unrelated pushes. ADR 0002 (race-proof commit protocol) couldn't fix it because the problem wasn't races — it was scope.
+**Why we narrowed the default**: W19-E4 measured PD-02 ("unbreaker" cascade — local hook forces `--no-verify`, then CI fails, then a fix-forward commit lands on top) at **12.20 / 100 commits post-W13, 8x the pre-W13 baseline** (1.56). Diagnostic: [`docs/diagnostics/02-waves-15-19/W19_E4_process_debt_metrics.md`](diagnostics/02-waves-15-19/W19_E4_process_debt_metrics.md). Root cause was structural, not behavioural: tree-wide ruff in pre-push meant any sibling-introduced red blocked unrelated pushes. ADR 0002 (race-proof commit protocol) couldn't fix it because the problem wasn't races — it was scope.
 
 ## Why we have both
 

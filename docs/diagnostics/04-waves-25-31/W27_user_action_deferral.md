@@ -15,7 +15,7 @@
 After **at least one of**:
 
 1. A W27-R1 (`dedup_by_code`) + W27-R2 (`min_score`) sweep on the W25 corpus picks defensible defaults (likely `min_score ∈ [0.1, 0.3]`, `dedup_by_code=True` for production callers).
-2. The W27 external N=1 (`docs/diagnostics/W27_external_n1_plan.md`, blocked on user supplying Quanjel critique) produces a non-circular signal.
+2. The W27 external N=1 (`docs/diagnostics/04-waves-25-31/W27_external_n1_plan.md`, blocked on user supplying Quanjel critique) produces a non-circular signal.
 3. The user explicitly asks to resume label work.
 
 ## Why this isn't just procrastination
@@ -33,7 +33,7 @@ Both stay xfail until W27 produces the artifacts above. No code change needed fo
 
 ## Cross-refs
 
-- `docs/diagnostics/W27_external_n1_plan.md` — W27 external N=1 design.
+- `docs/diagnostics/04-waves-25-31/W27_external_n1_plan.md` — W27 external N=1 design.
 - `scripts/rag/evals/ncpr_paper_runner.py` — W26-R1 + W27-R1 knobs (commits `8aa9320`, `5c68530`).
 - `scripts/rag/query.py` — W27-R2 `min_score` knob (commit `5c68530`).
 - `docs/PROCESS_DEBT.md` — label-drift anti-pattern.

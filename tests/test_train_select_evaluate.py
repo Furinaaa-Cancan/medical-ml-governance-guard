@@ -1075,3 +1075,17 @@ class TestMlggErrorAndSnapshot:
         path = ctx.to_debug_snapshot(tmp_path / "snap.json")
         data = json.loads(path.read_text())
         assert "_failure" not in data
+
+
+@pytest.mark.parametrize("family,ratio", [
+    ("logistic_l1", 1.0), ("logistic_l2", 0.0), ("logistic_elasticnet", 0.4),
+])
+def test_logistic_regularization_fit(family, ratio):
+    pipe = tse._build_estimator_for_family(
+        family, {"C": 1.0, "l1_ratio": ratio}, seed=42,
+        imputation_strategy="median", class_weight=None, n_jobs=1,
+    )
+    pipe.fit(np.arange(20).reshape(-1, 1), [0] * 10 + [1] * 10)
+    params = pipe.named_steps["clf"].get_params()
+    actual = {"l1": 1.0, "l2": 0.0}.get(params.get("penalty"), params["l1_ratio"])
+    assert actual == ratio

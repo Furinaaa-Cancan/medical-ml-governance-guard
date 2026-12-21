@@ -7,6 +7,7 @@ Checks:
 2. Entity ID overlap across splits.
 3. Temporal ordering consistency (if time column is provided).
 4. Suspicious feature names that often indicate target leakage.
+5. Declared feature timestamps later than the prediction index on the same row.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ import argparse
 import csv
 import hashlib
 import itertools
+import math
 
 import os
 import re
@@ -35,6 +37,8 @@ from _gate_framework import (
 
 
 register_remediations({
+    "post_index_feature": "Check feature availability at prediction time. Exclude later observations or correct the declared timestamps.",
+    "temporal_feature_unchecked": "Check the declared time columns, units and missing or invalid timestamps.",
     "io_error": "Verify the CSV file path exists and is readable. Check file encoding (expected UTF-8).",
     "column_mismatch": "Ensure all split CSV files have identical column headers. Regenerate splits from the same source.",
     "missing_target_column": "The target column specified by --target-col is missing from the split CSV. Check column names.",
@@ -192,6 +196,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--test", help="Path to test CSV.")
     parser.add_argument("--id-cols", default="", help="Comma-separated entity ID columns.")
     parser.add_argument("--time-col", help="Timestamp column for temporal leakage checks.")
+    parser.add_argument("--temporal-feature-cols", help="Comma-separated feature timestamps to compare with --time-col on each row.")
     parser.add_argument("--target-col", help="Target column name.")
     parser.add_argument(
         "--ignore-cols",
@@ -244,6 +249,10 @@ def parse_args() -> argparse.Namespace:
     args = parser.parse_args()
     if not args.valid and not args.test:
         parser.error("Provide at least one of --valid or --test.")
+    if args.temporal_feature_cols is not None:
+        cols = [c.strip() for c in args.temporal_feature_cols.split(",")]
+        if not args.time_col or "" in cols or args.time_col in cols or len(set(cols)) != len(cols):
+            parser.error("--temporal-feature-cols requires --time-col and nonempty, distinct feature names separate from the index.")
     return args
 
 
@@ -321,7 +330,7 @@ def bounds_for_time(rows: Iterable[Dict[str, str]], time_col: str) -> Dict[str, 
             missing += 1
             continue
         ts = try_parse_time(raw)
-        if ts is None:
+        if ts is None or not math.isfinite(ts):
             invalid += 1
             continue
         parsed.append(ts)
@@ -347,6 +356,35 @@ def epoch_to_iso(ts: Optional[float]) -> Optional[str]:
     return _shared_epoch_to_iso(ts)
 
 
+
+
+def check_feature_times(
+    split_name: str, split: Dict[str, Any], index: str, columns: Set[str],
+    warnings: List[Dict[str, Any]],
+) -> Dict[str, Dict[str, int]]:
+    """Compare declared availability times only. Never report row identifiers or values."""
+    counts = {}
+    for col in sorted(columns):
+        checked = late = 0
+        missing = col not in split["headers"]
+        if not missing:
+            for row in split["rows"]:
+                start = try_parse_time(row[index])
+                observed = try_parse_time(row[col])
+                if start is None or observed is None or not (math.isfinite(start) and math.isfinite(observed)):
+                    continue
+                checked += 1
+                late += int(observed > start)
+        unchecked = len(split["rows"]) - checked
+        counts[col] = {"checked": checked, "post_index": late, "unchecked": unchecked}
+        details = {"split": split_name, "column": col, "index": index, **counts[col]}
+        if late:
+            add_issue(warnings, "post_index_feature",
+                      "A declared feature timestamp falls after the row index.", details)
+        if missing or unchecked:
+            add_issue(warnings, "temporal_feature_unchecked",
+                      "Some timestamp pairs could not be checked.", {**details, "missing_column": missing})
+    return counts
 
 
 def main() -> int:
@@ -564,6 +602,10 @@ def main() -> int:
                 )
                 continue
 
+            if args.temporal_feature_cols:
+                split["feature_times"] = check_feature_times(
+                    split_name, split, args.time_col, parse_comma_set(args.temporal_feature_cols), warnings
+                )
             b = bounds_for_time(split["rows"], args.time_col)
             time_bounds[split_name] = b
             if b["invalid"] > 0:
@@ -647,6 +689,9 @@ def finish(
             for k, v in (time_bounds or {}).items()
         },
     }
+
+    if getattr(args, "temporal_feature_cols", None):
+        summary["feature_times"] = {name: split.get("feature_times", {}) for name, split in splits.items()}
 
     input_files = {"train": str(Path(args.train).expanduser().resolve())}
     if args.valid:

@@ -17,8 +17,8 @@ the same thing via `messages.parse` but the deterministic 3-strategy
 comparison here is equivalent for the architecture-level question).
 
 **Cross-refs**:
-- `docs/diagnostics/W29_llm_first_paper_audit.md` (architecture)
-- `docs/diagnostics/W28_V1_johnson2017_w26r1_w27r1_replay.md` (prior
+- `docs/diagnostics/04-waves-25-31/W29_llm_first_paper_audit.md` (architecture)
+- `docs/diagnostics/04-waves-25-31/W28_V1_johnson2017_w26r1_w27r1_replay.md` (prior
   W26-R1 + W27-R1 measurement on a different paper)
 - Today's conversation (2026-05-18→19 session): the GLM7 controlled
   experiment, the user's "RAG 也要送到 prompt engineering 里面" pivot, the

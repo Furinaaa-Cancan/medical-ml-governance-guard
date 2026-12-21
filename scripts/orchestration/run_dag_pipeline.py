@@ -406,6 +406,9 @@ def _gate_specific_extras(
     time_col = str(normalized.get("index_time_col", ""))
     valid = split_paths.get("valid", "")
 
+    if gate_name == "leakage_gate" and normalized.get("temporal_feature_cols"):
+        extras.append("--temporal-feature-cols=" + ",".join(normalized["temporal_feature_cols"]))
+
     # Composite --ignore-cols (id_col + time_col concatenation)
     _ignore_cols_gates = {
         "covariate_shift_gate", "definition_variable_guard",

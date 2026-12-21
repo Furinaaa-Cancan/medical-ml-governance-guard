@@ -1,8 +1,8 @@
 # GOAL — Asymmetric Two-Tier Harness
 
 > Status: **in progress** (started 2026-06-05, branch `feature/asymmetric-two-tier`).
-> Threat model assumption: **(ii) defend against the agent itself** — the seal key is custodied
-> by the orchestrator/runtime, the agent never holds it. Revisit if narrowed to (i).
+> Confirmed in #25: [model (ii)](../SECURITY.md#run-evidence-trust-boundary).
+> The operator-managed signer (#26) is still pending. Earlier checkpoints below record historical decisions.
 
 ## Objective
 
@@ -70,12 +70,9 @@ from LLM input. "Can add doubt, never remove it" is enforced by data flow, not b
       deterministic floor: `publication-grade` (L3 + verified attestation) / `leakage-audited` (L1/L2)
       / `none` (incl. any blocking reviewer concern), plus `reviewer_concerns_incorporated` + counts.
       LLM layer reported separately, can only lower the tier. Documented in SKILL.md "Claim Tiers".
-- [~] **P2.1** Benchmark the BM25 path gates actually ship (not hybrid). **Codeable part DONE** —
-      faithful-replay contract locked (`test_bm25_faithful_replay.py`): the shipping path is
-      `retrieve_for_failure(gate_name, codes)` with NO synthesized query, deterministic, returns
-      concerns on the real KB. **Design fork (flagged, NOT done unattended):** a labeled precision@k
-      metric on this path needs a labeling methodology + must address the documented self-labeling
-      circularity (Opus-labeled) — your call. See `RAG_PATH_FINDINGS.md`.
+- [x] **P2.1** Fixed-pool gate P@5, missing judgments and the independent review
+      protocol are documented in [the metric contract](../references/retrieval_eval/METRIC_CONTRACT.md).
+      Independent human labels are still needed for external accuracy claims.
 
 ## LLM review report schema (`evidence/llm_review_report.json`)
 
@@ -209,14 +206,8 @@ review. Same loop discipline (branch, test-first, hooks green, flag assumptions 
       gates compute `should_fail = bool(failures) or (args.strict and bool(warnings))` and
       `return 2 if should_fail`. Closes the "copy-paste fail-OPEN regression" finding: a future edit
       dropping the strict clause or inverting the boolean now fails CI.
-- [!] **F2.1 FLAGGED — design fork, NOT implemented unattended.** Two reasons: (a) `cohort_definition_gate`'s
-      own docstring records a deliberate decision (Codex review 2026-04-20) that value-level temporal
-      detection belongs in `leakage_gate` (row-value, temporal, leakage-specific), NOT this gate — so
-      implementing it here contradicts a documented call; (b) real value-level leakage detection on
-      clinical CSVs carries false-positive risk on a medical-governance tool (the maintainers deferred
-      it on purpose). **Your call:** placement (leakage_gate) + opt-in declared `temporal_feature_cols`
-      vs name-based auto-detect + warning-vs-fail severity. Conservative proposal: opt-in declared
-      columns parsed to datetime, per-row compare to index_date, warning by default / fail under strict.
+- [x] **F2.1** The leakage gate compares declared feature timestamps with the
+      index in each row. See [the opt-in contract](reference/temporal-features.md).
 - [x] **F2.2 DONE** — R028 now catches the common bypasses: f-string column names (`f"gene_{i}"`),
       list/set/generator comprehensions, and tuples/sets — not only literal `gene_`-prefixed lists.
       Conservative: `general_` ≠ `gene_`, the ≥3 threshold and non-omics comprehensions stay quiet.
@@ -319,6 +310,6 @@ All codeable Phase 2 review findings are closed on `feature/asymmetric-two-tier`
   attestation). Mostly wording in `publication_gate` summary + SKILL.md routing.
 
 ## P2.1 — benchmark the BM25 path gates actually ship (scope/design fork)
-- Per `RAG_PATH_FINDINGS.md`: add a default eval over the BM25 retrieval gates use (not hybrid),
+- Per `docs/retrieval/RAG_PATH_FINDINGS.md`: add a default eval over the BM25 retrieval gates use (not hybrid),
   faithfully replaying the gate call shape (`gate_name+codes`, no synthesized query). Sizable; needs a
   faithful-replay design decision before coding.

@@ -60,7 +60,7 @@ Every existing `mlgg <subcommand>` invocation continues to work byte-identically
 - `SKILL.md` §Audit Routing — Mode A/B/C
 - `README.md` 三层结构 适用范围 (CN), `README_EN.md` Three layers > Scope (EN)
 - `references/benchmark/hybrid_v1_spec.md` §Amendment 2
-- `docs/diagnostics/W25_hybrid_aggregate.md`
-- `docs/diagnostics/W27_external_n1_plan.md`
-- `docs/diagnostics/W27_user_action_deferral.md`
+- `docs/diagnostics/04-waves-25-31/W25_hybrid_aggregate.md`
+- `docs/diagnostics/04-waves-25-31/W27_external_n1_plan.md`
+- `docs/diagnostics/04-waves-25-31/W27_user_action_deferral.md`
 - `scripts/orchestration/mlgg.py` `COMMAND_GROUPS`

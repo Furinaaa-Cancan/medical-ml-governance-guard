@@ -109,7 +109,7 @@ these as paper-specific findings would inflate severity inappropriately.
 W23-D2 (referenced by the protocol) has no diagnostic file in
 `docs/diagnostics/` at the time of this run, so no head-to-head
 metric comparison is possible. The closest published anchor is the
-W23-D5 NCPR v2 report (`docs/diagnostics/W23_D5_ncpr_v2_report.md`)
+W23-D5 NCPR v2 report (`docs/diagnostics/03-waves-22-24/W23_D5_ncpr_v2_report.md`)
 which framed the macro-level retrieval-vs-pipeline gap audited in
 W23-D4. PR-018's profile — high recall, low precision, full
 category coverage, severity-misweighted over-flags — is consistent

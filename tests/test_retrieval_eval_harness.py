@@ -136,7 +136,7 @@ class TestLiveRetrievalQuality:
     # W14-R0 NOTE: test_strict_against_baseline_hybrid is xfail until
     # references/retrieval_eval/post_w13_baseline_hybrid.json is regenerated
     # (USER ACTION 2). See docs/adr/0001_mmr_breakdown_consumer.md and
-    # docs/RAG_WAVE_9_TO_12_RETRO.md for context.
+    # docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md for context.
     @pytest.mark.skipif(not BASELINE_HYBRID.exists(),
                         reason="Hybrid retrieval baseline not yet captured")
     @pytest.mark.xfail(

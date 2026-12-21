@@ -24,7 +24,7 @@ cannot rank them apart.
 
 The blind adjudicator separated them by **reading `concern_text` and judging mechanism match** — a
 *semantic* operation. That is the **dense / hybrid retrieval path**, not the BM25 gate path. Per the
-two-path architecture (`RAG_PATH_FINDINGS.md` / project memory), **gates ship BM25-only on purpose**
+two-path architecture (`docs/retrieval/RAG_PATH_FINDINGS.md` / project memory), **gates ship BM25-only on purpose**
 (deterministic, no model dependency), so mechanism-level precision is structurally out of reach on the
 gate path. The 50% is a *category-precision* number, and category-precision is what this path is for.
 

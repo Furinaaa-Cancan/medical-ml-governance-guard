@@ -134,7 +134,7 @@ because it is process-level (any layer can be subject to it), not
 RAG-specific. The 25% phantom-backlog rate W10 surfaced is the
 sharpest cost estimate the project has.
 
-**Cross-reference**: `docs/RAG_WAVE_9_TO_12_RETRO.md` anti-pattern
+**Cross-reference**: `docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md` anti-pattern
 #6. The mitigation (every 3-5 fix waves, run a 1-wave audit) is
 documented there.
 
@@ -181,7 +181,7 @@ ls docs/diagnostics/ | grep -c W10
 
 - `docs/adr/0002_race_proof_commit_protocol.md` — codifies PD-01's
   mitigation.
-- `docs/RAG_WAVE_1_TO_8_RETRO.md`, `docs/RAG_WAVE_9_TO_12_RETRO.md`
+- `docs/retrieval/RAG_WAVE_1_TO_8_RETRO.md`, `docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md`
   — historical retros where some of these patterns first surfaced
   before being relocated here.
 - Future ADR 0004 (planned) — worktree-default for high-concurrency

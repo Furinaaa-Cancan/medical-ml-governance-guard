@@ -20,7 +20,7 @@ SYSTEM_PROMPT only — no RAG context, no per-concern enrichment). This
 is the **strictest** stack to measure, because if `off` mode recalls
 the critique, RAG layers are optional polish, not load-bearing.
 
-**Cross-refs**: `docs/diagnostics/W31_V2_glm7_3way_ablation.md` (N=1
+**Cross-refs**: `docs/diagnostics/04-waves-25-31/W31_V2_glm7_3way_ablation.md` (N=1
 under metadata-derived GT); this doc is N=2 under external-critique GT.
 
 ---

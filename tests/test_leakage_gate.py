@@ -266,6 +266,52 @@ class TestCLI:
             cmd.extend(extra_args)
         return subprocess.run(cmd, capture_output=True, text=True, timeout=30)
 
+    @pytest.mark.parametrize("enabled,strict,expected", [(False, True, 0), (True, False, 0), (True, True, 2)])
+    def test_row_time_comparison(self, tmp_path, enabled, strict, expected):
+        headers = ["id", "anchor", "lab_at", "other"]
+        splits = {
+            "train": _write_csv(tmp_path / "train.csv", headers, [
+                ["p001", "2024-01-01", "2024-01-01T01:00:00+01:00", "2030-03-04"],
+                ["p002", "2024-01-02", "2024-01-03", "2030-03-04"],
+            ]),
+            "valid": _write_csv(tmp_path / "valid.csv", headers, [
+                ["p003", "2024-02-02", "2024-01-01", "2030-03-04"],
+            ]),
+            "test": _write_csv(tmp_path / "test.csv", headers, [
+                ["p004", "2024-03-01", "2024-03-01T00:00:01Z", "2030-03-04"],
+            ]),
+        }
+        args = ["--time-col", "anchor"]
+        if enabled:
+            args.extend(["--temporal-feature-cols", "lab_at"])
+        if strict:
+            args.append("--strict")
+        result = self._run(tmp_path, splits, args)
+        assert result.returncode == expected, result.stderr
+        report = json.loads((tmp_path / "report.json").read_text())
+        assert ("feature_times" in report["summary"]) == enabled
+        warnings = [w for w in report["warnings"] if w["code"] == "post_index_feature"]
+        assert [w["details"]["split"] for w in warnings] == (["train", "test"] if enabled else [])
+        if enabled:
+            assert report["summary"]["feature_times"]["train"]["lab_at"] == {
+                "checked": 2, "post_index": 1, "unchecked": 0,
+            }
+            assert "p002" not in json.dumps(warnings)
+            assert "2024-01-03" not in json.dumps(warnings)
+
+    def test_uncheckable_feature_times(self, tmp_path):
+        splits = _make_clean_splits(tmp_path)
+        result = self._run(tmp_path, splits, ["--time-col", "event_time", "--temporal-feature-cols", "absent"])
+        assert result.returncode == 0
+        report = json.loads((tmp_path / "report.json").read_text())
+        assert len([w for w in report["warnings"] if w["code"] == "temporal_feature_unchecked"]) == 3
+        from leakage_gate import check_feature_times
+        warnings = []
+        rows = [{"t": "10", "f": val} for val in ["9", "10", "11", "", "bad", "nan", "inf"]]
+        counts = check_feature_times("test", {"rows": rows, "headers": ["t", "f"]}, "t", {"f"}, warnings)
+        assert counts["f"] == {"checked": 3, "post_index": 1, "unchecked": 4}
+        assert {w["code"] for w in warnings} == {"post_index_feature", "temporal_feature_unchecked"}
+
     def test_clean_pass(self, tmp_path: Path):
         splits = _make_clean_splits(tmp_path, with_time=False)
         result = self._run(tmp_path, splits)

@@ -101,7 +101,7 @@ Agent 面向人类用户默认走 `/mlgg`。以下是 `mlgg <subcommand>` 全部
 | `export-review-prompt` | 导出 MLGG 评审规则为便携 LLM prompt（可粘到任意 LLM） | C |
 | `lint` | 等价 `mlgg-lint`（AST 代码泄漏检测，零依赖） | B |
 | `rag` | 在 817 条 reviewer KB 上做 hybrid 检索（dense + BM25 + MMR）。W18-D1 实测 `hybrid_all` > BM25-only；`DENSE_WEIGHT=0.10` 默认（W13-P0 起）。W26-R1 `adaptive=True` + W27-R1 `dedup_by_code=True` 是 Mode B/C 推荐组合 | B / C |
-| `llm-audit` | **W29-MVP + W31-V2**：LLM-first paper audit + 可选 RAG 背书。Anthropic Claude 跑 reviewer-role 提示词找 design flaw（leakage / 时序 / derivation circularity），然后 per-concern RAG 给每条 concern 找 KB 同行评审原文（默认 `--rag-strategy post_hoc`，W31-V2 GLM7 N=1 实测 47% 引证 on-topic vs primed mode 40%；primed 路径在长 methods text 上 leakage_probe 是 dead path，pool 偏 missingness — 见 `docs/diagnostics/W31_V2_glm7_3way_ablation.md`）。需 `pip install anthropic` + `ANTHROPIC_API_KEY`。CLI: `mlgg-review llm-audit <pdf>` | C |
+| `llm-audit` | **W29-MVP + W31-V2**：LLM-first paper audit + 可选 RAG 背书。Anthropic Claude 跑 reviewer-role 提示词找 design flaw（leakage / 时序 / derivation circularity），然后 per-concern RAG 给每条 concern 找 KB 同行评审原文（默认 `--rag-strategy post_hoc`，W31-V2 GLM7 N=1 实测 47% 引证 on-topic vs primed mode 40%；primed 路径在长 methods text 上 leakage_probe 是 dead path，pool 偏 missingness — 见 `docs/diagnostics/04-waves-25-31/W31_V2_glm7_3way_ablation.md`）。需 `pip install anthropic` + `ANTHROPIC_API_KEY`。CLI: `mlgg-review llm-audit <pdf>` | C |
 
 > W28-S0 grouping rationale: 这 8 个子命令构成"对别人的 code/paper 评审"产品线，与 `[governance]` 的"对你自己的流水做合规"目标 / GT 来源 / 度量体系都不同（详见 `docs/PRODUCTS.md`）。
 
@@ -345,8 +345,8 @@ MLGG 是**训练管线治理工具**，不是全栈 publication readiness。下�
 
 SKILL.md 是 pre-Wave-11 快照；下列状态变更未反映在上面分组表里，引用前请确认:
 
-- **RAG 默认权重**: `DENSE_WEIGHT=0.10` 自 W13-P0 起生效，hybrid_all 路径在 BM25 上提分稳定。原始 ablation 数据见 `docs/diagnostics/W18_D1_post_p0_ablation.md` 与 `docs/RAG_WAVE_9_TO_12_RETRO.md`。
-- **Disease KB provenance**: `references/methodology/disease-definition-knowledge-base.json` 的 11 条 bundled entries 为 LLM 生成、**pending clinical review**——publication-grade 使用前必须查 guideline。审计原文 `docs/diagnostics/W8W10_disease_kb_provenance_audit.md` + `W17_C2_disease_kb_audit.md`。
-- **W18-D3 MMR silver-bullet bug**: rerank 阶段 MMR diversity 失效，正由 W20-F1 修复中；现有 RAG 结果对临近重复段落容忍度偏高。详见 `docs/diagnostics/W18_D3_mmr_effect_audit.md`。
-- **Process & retro 上下文**: 跨波次债务清单 `docs/PROCESS_DEBT.md`，wave 9-12 总结 `docs/RAG_WAVE_9_TO_12_RETRO.md`，wave 1-8 总结 `docs/RAG_WAVE_1_TO_8_RETRO.md`。
+- **RAG 默认权重**: `DENSE_WEIGHT=0.10` 自 W13-P0 起生效，hybrid_all 路径在 BM25 上提分稳定。原始 ablation 数据见 `docs/diagnostics/02-waves-15-19/W18_D1_post_p0_ablation.md` 与 `docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md`。
+- **Disease KB provenance**: `references/methodology/disease-definition-knowledge-base.json` 的 11 条 bundled entries 为 LLM 生成、**pending clinical review**——publication-grade 使用前必须查 guideline。审计原文 `docs/diagnostics/01-waves-02-08/W8W10_disease_kb_provenance_audit.md` + `W17_C2_disease_kb_audit.md`。
+- **W18-D3 MMR silver-bullet bug**: rerank 阶段 MMR diversity 失效，正由 W20-F1 修复中；现有 RAG 结果对临近重复段落容忍度偏高。详见 `docs/diagnostics/02-waves-15-19/W18_D3_mmr_effect_audit.md`。
+- **Process & retro 上下文**: 跨波次债务清单 `docs/PROCESS_DEBT.md`，wave 9-12 总结 `docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md`，wave 1-8 总结 `docs/retrieval/RAG_WAVE_1_TO_8_RETRO.md`。
 

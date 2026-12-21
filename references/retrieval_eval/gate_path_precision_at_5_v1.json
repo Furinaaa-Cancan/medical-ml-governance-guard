@@ -1,0 +1,1116 @@
+{
+  "schema_version": "gate-path-p5-v1",
+  "track": "A \u2014 shipping gate retriever (BM25-only, no query_text)",
+  "generated_at": "2026-12-21T01:01:24.213922+00:00",
+  "labeled_source": "labeled_precision_at_5.json",
+  "retriever": "scripts.rag.retrieval.bm25.retrieve_for_failure (via build_report_envelope-faithful 2-stage path)",
+  "top_k": 5,
+  "caveat": "Relevance labels are LLM self-eval (Opus 4.7, same model family as the original evaluator). Gate-path P@5 is a pooled-label self-eval estimate, NOT publication-grade. Honest contribution is the gate-vs-offline DELTA on a fixed label set. See labeled_precision_at_5.json:circularity_warning and METRIC_CONTRACT.md sections 2 and 4.",
+  "per_case": [
+    {
+      "id": "L01_leakage_patient_split",
+      "dimension": "leakage_split_hygiene",
+      "gate": "leakage_gate",
+      "failure_codes": [
+        "MLGG-S01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 4,
+      "n_returned": 5,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 4,
+      "gate_path_p_at_5": 0.8,
+      "recorded_hybrid_p_at_5": 0.8,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-EXP-0185-C02",
+        "PR-113-C01",
+        "PR-002-C05",
+        "PR-EXP-0109-C12",
+        "PR-EXP-0110-C07"
+      ],
+      "labeled_relevant_ids": [
+        "PR-002-C05",
+        "PR-EXP-0109-C12",
+        "PR-EXP-0110-C07",
+        "PR-EXP-0185-C02"
+      ]
+    },
+    {
+      "id": "L02_leakage_outcome_as_feature",
+      "dimension": "leakage_definition_variable",
+      "gate": "definition_variable_guard",
+      "failure_codes": [
+        "MLGG-F01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 3,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-EXP-0098-C01",
+        "PR-EXP-0200-C01"
+      ],
+      "n_unjudged": 2,
+      "n_relevant_in_topk": 2,
+      "gate_path_p_at_5": 0.4,
+      "recorded_hybrid_p_at_5": 0.6,
+      "delta_gate_minus_hybrid": -0.2,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-001-C02",
+        "PR-107-C04",
+        "PR-114-C01",
+        "PR-EXP-0200-C01",
+        "PR-EXP-0098-C01"
+      ],
+      "labeled_relevant_ids": [
+        "PR-001-C02",
+        "PR-114-C01",
+        "PR-EXP-0212-C01"
+      ]
+    },
+    {
+      "id": "L03_leakage_future_info",
+      "dimension": "leakage_temporal_future",
+      "gate": "leakage_gate",
+      "failure_codes": [
+        "MLGG-F02"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-072-C01",
+        "PR-EXP-0160-C11",
+        "PR-EXP-0185-C02"
+      ],
+      "n_unjudged": 3,
+      "n_relevant_in_topk": 2,
+      "gate_path_p_at_5": 0.4,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -0.6,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-010-C01",
+        "PR-EXP-0086-C12",
+        "PR-EXP-0160-C11",
+        "PR-EXP-0185-C02",
+        "PR-072-C01"
+      ],
+      "labeled_relevant_ids": [
+        "PR-001-C01",
+        "PR-010-C01",
+        "PR-EXP-0086-C12",
+        "PR-EXP-0159-C04",
+        "PR-EXP-0197-C02"
+      ]
+    },
+    {
+      "id": "L04_split_smote_before_split",
+      "dimension": "preprocessing_split_leakage",
+      "gate": "split_protocol_gate",
+      "failure_codes": [
+        "MLGG-P01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 1,
+      "n_returned": 5,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 1,
+      "gate_path_p_at_5": 0.2,
+      "recorded_hybrid_p_at_5": 0.2,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-EXP-0155-C03",
+        "PR-072-C01",
+        "PR-109-C01",
+        "PR-111-C01",
+        "PR-113-C01"
+      ],
+      "labeled_relevant_ids": [
+        "PR-113-C01"
+      ]
+    },
+    {
+      "id": "L05_split_temporal_holdout_missing",
+      "dimension": "split_temporal_validation",
+      "gate": "split_protocol_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 1,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 0.2,
+      "delta_gate_minus_hybrid": -0.2,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-010-C02"
+      ]
+    },
+    {
+      "id": "L06_tuning_on_test_set",
+      "dimension": "model_selection_tuning_leakage",
+      "gate": "tuning_leakage_gate",
+      "failure_codes": [
+        "MLGG-M01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 4,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-EXP-0148-C01"
+      ],
+      "n_unjudged": 1,
+      "n_relevant_in_topk": 3,
+      "gate_path_p_at_5": 0.6,
+      "recorded_hybrid_p_at_5": 0.8,
+      "delta_gate_minus_hybrid": -0.2,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-111-C01",
+        "PR-EXP-0200-C05",
+        "PR-EXP-0148-C01",
+        "PR-114-C04",
+        "PR-032-C05"
+      ],
+      "labeled_relevant_ids": [
+        "PR-032-C05",
+        "PR-111-C01",
+        "PR-114-C04",
+        "PR-EXP-0155-C03"
+      ]
+    },
+    {
+      "id": "L07_eval_no_ci_reported",
+      "dimension": "evaluation_uncertainty_quantification",
+      "gate": "ci_matrix_gate",
+      "failure_codes": [
+        "MLGG-E01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 3,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-043-C02"
+      ],
+      "n_unjudged": 1,
+      "n_relevant_in_topk": 3,
+      "gate_path_p_at_5": 0.6,
+      "recorded_hybrid_p_at_5": 0.6,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-EXP-0159-C06",
+        "PR-EXP-0197-C05",
+        "PR-109-C06",
+        "PR-029-C02",
+        "PR-043-C02"
+      ],
+      "labeled_relevant_ids": [
+        "PR-029-C02",
+        "PR-109-C06",
+        "PR-EXP-0159-C06"
+      ]
+    },
+    {
+      "id": "L08_eval_no_calibration",
+      "dimension": "evaluation_calibration",
+      "gate": "calibration_dca_gate",
+      "failure_codes": [
+        "MLGG-E02"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-006-C02",
+        "PR-026-C02",
+        "PR-105-C04",
+        "PR-EXP-0092-C03"
+      ],
+      "n_unjudged": 4,
+      "n_relevant_in_topk": 1,
+      "gate_path_p_at_5": 0.2,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -0.8,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-002-C01",
+        "PR-006-C02",
+        "PR-026-C02",
+        "PR-105-C04",
+        "PR-EXP-0092-C03"
+      ],
+      "labeled_relevant_ids": [
+        "PR-002-C01",
+        "PR-003-C05",
+        "PR-022-C01",
+        "PR-110-C03",
+        "PR-EXP-0109-C03"
+      ]
+    },
+    {
+      "id": "L09_eval_improper_f1_primary",
+      "dimension": "evaluation_metric_choice",
+      "gate": "evaluation_quality_gate",
+      "failure_codes": [
+        "MLGG-E02"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 4,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-006-C02",
+        "PR-026-C02",
+        "PR-027-C04",
+        "PR-EXP-0119-C04"
+      ],
+      "n_unjudged": 4,
+      "n_relevant_in_topk": 1,
+      "gate_path_p_at_5": 0.2,
+      "recorded_hybrid_p_at_5": 0.8,
+      "delta_gate_minus_hybrid": -0.6,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-002-C01",
+        "PR-027-C04",
+        "PR-006-C02",
+        "PR-EXP-0119-C04",
+        "PR-026-C02"
+      ],
+      "labeled_relevant_ids": [
+        "PR-002-C01",
+        "PR-EXP-0085-C08",
+        "PR-EXP-0097-C06",
+        "PR-EXP-0155-C02"
+      ]
+    },
+    {
+      "id": "L10_eval_no_dca",
+      "dimension": "evaluation_clinical_utility",
+      "gate": "calibration_dca_gate",
+      "failure_codes": [
+        "MLGG-E02"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 2,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-006-C02",
+        "PR-026-C02",
+        "PR-105-C04",
+        "PR-EXP-0092-C03"
+      ],
+      "n_unjudged": 4,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 0.4,
+      "delta_gate_minus_hybrid": -0.4,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-002-C01",
+        "PR-006-C02",
+        "PR-026-C02",
+        "PR-105-C04",
+        "PR-EXP-0092-C03"
+      ],
+      "labeled_relevant_ids": [
+        "PR-003-C05",
+        "PR-033-C01"
+      ]
+    },
+    {
+      "id": "L11_no_external_validation",
+      "dimension": "external_validation",
+      "gate": "external_validation_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -1.0,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-028-C01",
+        "PR-041-C04",
+        "PR-101-C06",
+        "PR-107-C01",
+        "PR-EXP-0095-C03"
+      ]
+    },
+    {
+      "id": "L12_cohort_selection_bias",
+      "dimension": "cohort_definition",
+      "gate": "cohort_definition_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -1.0,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-001-C05",
+        "PR-008-C01",
+        "PR-104-C03",
+        "PR-EXP-0084-C14",
+        "PR-EXP-0109-C01"
+      ]
+    },
+    {
+      "id": "L13_missingness_complete_case",
+      "dimension": "missing_data",
+      "gate": "missingness_policy_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -1.0,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-003-C02",
+        "PR-035-C01",
+        "PR-039-C03",
+        "PR-105-C02",
+        "PR-EXP-0126-C05"
+      ]
+    },
+    {
+      "id": "L14_imbalance_smote_unjustified",
+      "dimension": "class_balance",
+      "gate": "imbalance_policy_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -1.0,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-027-C02",
+        "PR-101-C03",
+        "PR-EXP-0085-C03",
+        "PR-EXP-0155-C02",
+        "PR-EXP-0203-C03"
+      ]
+    },
+    {
+      "id": "L15_fairness_no_subgroup",
+      "dimension": "fairness_equity",
+      "gate": "fairness_equity_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 4,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 0.8,
+      "delta_gate_minus_hybrid": -0.8,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-109-C02",
+        "PR-EXP-0086-C10",
+        "PR-EXP-0095-C06",
+        "PR-EXP-0119-C01"
+      ]
+    },
+    {
+      "id": "L16_reporting_missing_tripod",
+      "dimension": "reporting_transparency",
+      "gate": "reporting_bias_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 4,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 0.8,
+      "delta_gate_minus_hybrid": -0.8,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-003-C04",
+        "PR-EXP-0097-C04",
+        "PR-EXP-0148-C03",
+        "PR-EXP-0205-C01"
+      ]
+    },
+    {
+      "id": "L17_model_arch_unjustified",
+      "dimension": "model_specification",
+      "gate": "model_selection_audit_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -1.0,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-101-C02",
+        "PR-102-C03",
+        "PR-107-C03",
+        "PR-108-C03",
+        "PR-EXP-0126-C02"
+      ]
+    },
+    {
+      "id": "L18_covariate_shift_train_test",
+      "dimension": "covariate_shift_generalization",
+      "gate": "covariate_shift_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -1.0,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-EXP-0085-C04",
+        "PR-EXP-0109-C07",
+        "PR-EXP-0112-C01",
+        "PR-EXP-0157-C06",
+        "PR-EXP-0193-C01"
+      ]
+    },
+    {
+      "id": "L19_offscope_woodworking",
+      "dimension": "off_scope_probe",
+      "gate": "free_text_probe",
+      "failure_codes": [],
+      "off_scope": true,
+      "n_relevant_labeled": 0,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 0.0,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": []
+    },
+    {
+      "id": "L20_offscope_music",
+      "dimension": "off_scope_probe",
+      "gate": "free_text_probe",
+      "failure_codes": [],
+      "off_scope": true,
+      "n_relevant_labeled": 0,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 0.0,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": []
+    },
+    {
+      "id": "L21_leakage_visit_level_split",
+      "dimension": "leakage_split_hygiene",
+      "gate": "leakage_gate",
+      "failure_codes": [
+        "MLGG-S01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 4,
+      "n_returned": 5,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 4,
+      "gate_path_p_at_5": 0.8,
+      "recorded_hybrid_p_at_5": 0.8,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-EXP-0185-C02",
+        "PR-113-C01",
+        "PR-002-C05",
+        "PR-EXP-0109-C12",
+        "PR-EXP-0110-C07"
+      ],
+      "labeled_relevant_ids": [
+        "PR-002-C05",
+        "PR-EXP-0109-C12",
+        "PR-EXP-0110-C07",
+        "PR-EXP-0185-C02"
+      ]
+    },
+    {
+      "id": "L22_leakage_cv_fold_patient_overlap",
+      "dimension": "leakage_split_hygiene",
+      "gate": "leakage_gate",
+      "failure_codes": [
+        "MLGG-S01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 4,
+      "n_returned": 5,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 4,
+      "gate_path_p_at_5": 0.8,
+      "recorded_hybrid_p_at_5": 0.8,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-EXP-0185-C02",
+        "PR-113-C01",
+        "PR-002-C05",
+        "PR-EXP-0109-C12",
+        "PR-EXP-0110-C07"
+      ],
+      "labeled_relevant_ids": [
+        "PR-002-C05",
+        "PR-EXP-0109-C12",
+        "PR-EXP-0110-C07",
+        "PR-EXP-0185-C02"
+      ]
+    },
+    {
+      "id": "L23_leakage_treatment_as_feature",
+      "dimension": "leakage_definition_variable",
+      "gate": "definition_variable_guard",
+      "failure_codes": [
+        "MLGG-F01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 1,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-EXP-0098-C01"
+      ],
+      "n_unjudged": 1,
+      "n_relevant_in_topk": 1,
+      "gate_path_p_at_5": 0.2,
+      "recorded_hybrid_p_at_5": 0.2,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-001-C02",
+        "PR-107-C04",
+        "PR-114-C01",
+        "PR-EXP-0200-C01",
+        "PR-EXP-0098-C01"
+      ],
+      "labeled_relevant_ids": [
+        "PR-001-C02"
+      ]
+    },
+    {
+      "id": "L24_leakage_label_proxy_feature",
+      "dimension": "leakage_definition_variable",
+      "gate": "definition_variable_guard",
+      "failure_codes": [
+        "MLGG-F01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 1,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-EXP-0098-C01"
+      ],
+      "n_unjudged": 1,
+      "n_relevant_in_topk": 1,
+      "gate_path_p_at_5": 0.2,
+      "recorded_hybrid_p_at_5": 0.2,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-001-C02",
+        "PR-107-C04",
+        "PR-114-C01",
+        "PR-EXP-0200-C01",
+        "PR-EXP-0098-C01"
+      ],
+      "labeled_relevant_ids": [
+        "PR-001-C02"
+      ]
+    },
+    {
+      "id": "L25_temporal_lab_after_event",
+      "dimension": "leakage_temporal_future",
+      "gate": "leakage_gate",
+      "failure_codes": [
+        "MLGG-F02"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-072-C01",
+        "PR-EXP-0160-C11",
+        "PR-EXP-0185-C02"
+      ],
+      "n_unjudged": 3,
+      "n_relevant_in_topk": 2,
+      "gate_path_p_at_5": 0.4,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -0.6,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-010-C01",
+        "PR-EXP-0086-C12",
+        "PR-EXP-0160-C11",
+        "PR-EXP-0185-C02",
+        "PR-072-C01"
+      ],
+      "labeled_relevant_ids": [
+        "PR-001-C01",
+        "PR-010-C01",
+        "PR-EXP-0086-C12",
+        "PR-EXP-0159-C04",
+        "PR-EXP-0197-C02"
+      ]
+    },
+    {
+      "id": "L26_temporal_admission_features_leak",
+      "dimension": "leakage_temporal_future",
+      "gate": "leakage_gate",
+      "failure_codes": [
+        "MLGG-F02"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 3,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-EXP-0185-C02"
+      ],
+      "n_unjudged": 1,
+      "n_relevant_in_topk": 3,
+      "gate_path_p_at_5": 0.6,
+      "recorded_hybrid_p_at_5": 0.6,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-010-C01",
+        "PR-EXP-0086-C12",
+        "PR-EXP-0160-C11",
+        "PR-EXP-0185-C02",
+        "PR-072-C01"
+      ],
+      "labeled_relevant_ids": [
+        "PR-010-C01",
+        "PR-EXP-0086-C12",
+        "PR-EXP-0160-C11"
+      ]
+    },
+    {
+      "id": "L27_preproc_scaling_before_split",
+      "dimension": "preprocessing_split_leakage",
+      "gate": "split_protocol_gate",
+      "failure_codes": [
+        "MLGG-P01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 0,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-072-C01",
+        "PR-109-C01",
+        "PR-111-C01",
+        "PR-113-C01"
+      ],
+      "n_unjudged": 4,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 0.0,
+      "delta_gate_minus_hybrid": 0.0,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-EXP-0155-C03",
+        "PR-072-C01",
+        "PR-109-C01",
+        "PR-111-C01",
+        "PR-113-C01"
+      ],
+      "labeled_relevant_ids": []
+    },
+    {
+      "id": "L28_preproc_imputation_global",
+      "dimension": "preprocessing_split_leakage",
+      "gate": "split_protocol_gate",
+      "failure_codes": [
+        "MLGG-P01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 2,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-072-C01",
+        "PR-109-C01",
+        "PR-EXP-0155-C03"
+      ],
+      "n_unjudged": 3,
+      "n_relevant_in_topk": 1,
+      "gate_path_p_at_5": 0.2,
+      "recorded_hybrid_p_at_5": 0.4,
+      "delta_gate_minus_hybrid": -0.2,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-EXP-0155-C03",
+        "PR-072-C01",
+        "PR-109-C01",
+        "PR-111-C01",
+        "PR-113-C01"
+      ],
+      "labeled_relevant_ids": [
+        "PR-113-C01",
+        "PR-EXP-0084-C08"
+      ]
+    },
+    {
+      "id": "L29_split_random_for_longitudinal",
+      "dimension": "split_temporal_validation",
+      "gate": "split_protocol_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 1,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 0.2,
+      "delta_gate_minus_hybrid": -0.2,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-010-C02"
+      ]
+    },
+    {
+      "id": "L30_split_no_year_holdout",
+      "dimension": "split_temporal_validation",
+      "gate": "split_protocol_gate",
+      "failure_codes": [],
+      "off_scope": false,
+      "n_relevant_labeled": 1,
+      "n_returned": 0,
+      "unjudged_ids": [],
+      "n_unjudged": 0,
+      "n_relevant_in_topk": 0,
+      "gate_path_p_at_5": 0.0,
+      "recorded_hybrid_p_at_5": 0.2,
+      "delta_gate_minus_hybrid": -0.2,
+      "gate_path_retrieval_modes": [],
+      "gate_path_returned_ids": [],
+      "labeled_relevant_ids": [
+        "PR-010-C02"
+      ]
+    },
+    {
+      "id": "L31_tuning_model_choice_on_test",
+      "dimension": "model_selection_tuning_leakage",
+      "gate": "tuning_leakage_gate",
+      "failure_codes": [
+        "MLGG-M01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 3,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-032-C05",
+        "PR-114-C04",
+        "PR-EXP-0148-C01"
+      ],
+      "n_unjudged": 3,
+      "n_relevant_in_topk": 1,
+      "gate_path_p_at_5": 0.2,
+      "recorded_hybrid_p_at_5": 0.6,
+      "delta_gate_minus_hybrid": -0.4,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-111-C01",
+        "PR-EXP-0200-C05",
+        "PR-EXP-0148-C01",
+        "PR-114-C04",
+        "PR-032-C05"
+      ],
+      "labeled_relevant_ids": [
+        "PR-111-C01",
+        "PR-EXP-0084-C08",
+        "PR-EXP-0155-C03"
+      ]
+    },
+    {
+      "id": "L32_tuning_threshold_optimized_on_test",
+      "dimension": "model_selection_tuning_leakage",
+      "gate": "tuning_leakage_gate",
+      "failure_codes": [
+        "MLGG-M01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-032-C05",
+        "PR-EXP-0200-C05"
+      ],
+      "n_unjudged": 2,
+      "n_relevant_in_topk": 3,
+      "gate_path_p_at_5": 0.6,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -0.4,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-111-C01",
+        "PR-EXP-0200-C05",
+        "PR-EXP-0148-C01",
+        "PR-114-C04",
+        "PR-032-C05"
+      ],
+      "labeled_relevant_ids": [
+        "PR-111-C01",
+        "PR-114-C04",
+        "PR-EXP-0148-C01",
+        "PR-EXP-0155-C03",
+        "PR-EXP-0193-C04"
+      ]
+    },
+    {
+      "id": "L33_eval_point_estimate_only",
+      "dimension": "evaluation_uncertainty_quantification",
+      "gate": "ci_matrix_gate",
+      "failure_codes": [
+        "MLGG-E01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-029-C02",
+        "PR-043-C02",
+        "PR-EXP-0197-C05"
+      ],
+      "n_unjudged": 3,
+      "n_relevant_in_topk": 2,
+      "gate_path_p_at_5": 0.4,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -0.6,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-EXP-0159-C06",
+        "PR-EXP-0197-C05",
+        "PR-109-C06",
+        "PR-029-C02",
+        "PR-043-C02"
+      ],
+      "labeled_relevant_ids": [
+        "PR-109-C06",
+        "PR-EXP-0096-C02",
+        "PR-EXP-0149-C02",
+        "PR-EXP-0159-C06",
+        "PR-EXP-0200-C04"
+      ]
+    },
+    {
+      "id": "L34_eval_no_variance_seeds",
+      "dimension": "evaluation_uncertainty_quantification",
+      "gate": "ci_matrix_gate",
+      "failure_codes": [
+        "MLGG-E01"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 2,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-043-C02",
+        "PR-109-C06"
+      ],
+      "n_unjudged": 2,
+      "n_relevant_in_topk": 1,
+      "gate_path_p_at_5": 0.2,
+      "recorded_hybrid_p_at_5": 0.4,
+      "delta_gate_minus_hybrid": -0.2,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-EXP-0159-C06",
+        "PR-EXP-0197-C05",
+        "PR-109-C06",
+        "PR-029-C02",
+        "PR-043-C02"
+      ],
+      "labeled_relevant_ids": [
+        "PR-029-C02",
+        "PR-EXP-0200-C04"
+      ]
+    },
+    {
+      "id": "L35_eval_overconfidence_not_assessed",
+      "dimension": "evaluation_calibration",
+      "gate": "calibration_dca_gate",
+      "failure_codes": [
+        "MLGG-E02"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 3,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-006-C02",
+        "PR-026-C02",
+        "PR-105-C04",
+        "PR-EXP-0092-C03"
+      ],
+      "n_unjudged": 4,
+      "n_relevant_in_topk": 1,
+      "gate_path_p_at_5": 0.2,
+      "recorded_hybrid_p_at_5": 0.6,
+      "delta_gate_minus_hybrid": -0.4,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-002-C01",
+        "PR-006-C02",
+        "PR-026-C02",
+        "PR-105-C04",
+        "PR-EXP-0092-C03"
+      ],
+      "labeled_relevant_ids": [
+        "PR-002-C01",
+        "PR-104-C06",
+        "PR-110-C03"
+      ]
+    },
+    {
+      "id": "L36_eval_no_hosmer_lemeshow",
+      "dimension": "evaluation_calibration",
+      "gate": "calibration_dca_gate",
+      "failure_codes": [
+        "MLGG-E02"
+      ],
+      "off_scope": false,
+      "n_relevant_labeled": 5,
+      "n_returned": 5,
+      "unjudged_ids": [
+        "PR-002-C01",
+        "PR-006-C02"
+      ],
+      "n_unjudged": 2,
+      "n_relevant_in_topk": 3,
+      "gate_path_p_at_5": 0.6,
+      "recorded_hybrid_p_at_5": 1.0,
+      "delta_gate_minus_hybrid": -0.4,
+      "gate_path_retrieval_modes": [
+        "keyword_match"
+      ],
+      "gate_path_returned_ids": [
+        "PR-002-C01",
+        "PR-006-C02",
+        "PR-026-C02",
+        "PR-105-C04",
+        "PR-EXP-0092-C03"
+      ],
+      "labeled_relevant_ids": [
+        "PR-025-C03",
+        "PR-026-C02",
+        "PR-105-C04",
+        "PR-EXP-0092-C03",
+        "PR-EXP-0109-C03"
+      ]
+    }
+  ],
+  "aggregate": {
+    "n_cases": 36,
+    "n_returned": 115,
+    "n_unjudged": 48,
+    "judged_fraction": 0.583,
+    "optimistic_gate_path_p_at_5": 0.511,
+    "mean_gate_path_p_at_5": 0.244,
+    "mean_recorded_hybrid_p_at_5": 0.639,
+    "mean_delta_gate_minus_hybrid": -0.394,
+    "n_cases_severity_fallback": 0,
+    "off_scope_p_at_5_violations": []
+  }
+}

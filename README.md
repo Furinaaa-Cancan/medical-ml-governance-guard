@@ -1920,12 +1920,14 @@ AI 会自动：
 | `docs/CONTRIBUTING.md` | hook 配置、pre-commit、pre-push | contributor |
 | `docs/RAG_TROUBLESHOOTING.md` | 常见错误 + cold start + 4 弱维度 + §9 hybrid 跑输 BM25 | RAG 用户 |
 | `docs/KB_TAG_STYLE_GUIDE.md` | KB 标签命名规范 | KB 编辑者 |
-| `docs/RAG_WAVE_1_TO_8_RETRO.md` | 8 轮 RAG 优化复盘 + 5 anti-pattern | history reader |
-| [`docs/RAG_WAVE_9_TO_12_RETRO.md`](docs/RAG_WAVE_9_TO_12_RETRO.md) | RAG Wave 9-12 复盘（dilutor 发现 + 修复路线） | history reader |
+| `docs/retrieval/RAG_WAVE_1_TO_8_RETRO.md` | 8 轮 RAG 优化复盘 + 5 anti-pattern | history reader |
+| [`docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md`](docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md) | RAG Wave 9-12 复盘（dilutor 发现 + 修复路线） | history reader |
 | [`docs/PROCESS_DEBT.md`](docs/PROCESS_DEBT.md) | 项目级流程债务（PD-01..PD-04，stash debt / sibling fix-forward / virtual-wave / ghost regression） | orchestrator / maintainer |
 | [`docs/BENCHMARK_OVERVIEW.md`](docs/BENCHMARK_OVERVIEW.md) | 两个 benchmark 关系：MLGG-Bench (RAG 组件，305 scenarios) vs NCPR-Bench (端到端系统，30 paper) | 调参 / 评测 |
 | [`docs/PRODUCTS.md`](docs/PRODUCTS.md) | 两条产品线（governance Mode A vs review Mode B/C）的边界、CLI 分组、benchmark / GT / drift 差异 (W28-S0) | 决策者 / 新贡献者 |
 | `docs/adr/` | Architecture Decision Records（ADR 0001: `_mmr_breakdown` consumer） | designer |
+| [检索路径调查](docs/retrieval/RAG_PATH_FINDINGS.md) · [调查计划](docs/retrieval/RAG_PATH_INVESTIGATION_GOAL.md) | BM25 线上路径与离线评测 | 评测维护者 |
+| [特征可用时间](docs/reference/temporal-features.md) | 逐行检查特征时间是否晚于预测时点 | 数据审计 |
 | [`docs/reference/GATES.md`](docs/reference/GATES.md) | 33 道门控完整参考（CLI 契约 + failure codes + DAG 依赖） | 国际 reference |
 | [`docs/reference/LINT_RULES.md`](docs/reference/LINT_RULES.md) | R001-R030 lint 规则参考 | 国际 reference |
 | [`docs/reference/DATASETS.md`](docs/reference/DATASETS.md) | 16 个医学数据集 + 泄漏陷阱 | 国际 reference |
