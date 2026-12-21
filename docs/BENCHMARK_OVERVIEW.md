@@ -124,7 +124,7 @@ benchmark works; the underlying system has gaps to close.
 - ADR 0005 (`docs/adr/0005_ncpr_benchmark_design.md`) — NCPR design
   decision
 - ADR 0006 (`docs/adr/0006_ncpr_v2_nc_only.md`) — v2 NC-only relaxation
-- `docs/RAG_WAVE_1_TO_8_RETRO.md` + `docs/RAG_WAVE_9_TO_12_RETRO.md` —
+- `docs/retrieval/RAG_WAVE_1_TO_8_RETRO.md` + `docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md` —
   RAG-side wave-by-wave history
 - `docs/PROCESS_DEBT.md` — process-level anti-patterns (stash debt,
   unbreaker churn, virtual waves, ghost re-finds)

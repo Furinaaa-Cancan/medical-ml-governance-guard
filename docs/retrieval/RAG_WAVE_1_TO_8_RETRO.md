@@ -41,21 +41,21 @@ Five agents ran in parallel against the freshly merged Wave-2026-05-13 KB
   surfaced: missing data (0.2), AUROC-CI (0.2), temporal validation
   (0.3), tuning-on-test (0.4). Four defect categories cataloged: topical
   drift, severity-driven displacement, lexical-anchor failure,
-  near-duplicate clusters. Full report at `docs/diagnostics/E1_retrieval_precision.md`.
+  near-duplicate clusters. Full report at `docs/diagnostics/00-baseline/E1_retrieval_precision.md`.
 - **E2 — hybrid decomposition**: BM25 effectively dead in free-text mode
   because `hybrid_rank` guards on `if gate and failure_codes`. Dense
   carried 100% of free-text scoring. Full report at
-  `docs/diagnostics/E2_hybrid_decomposition.md`.
+  `docs/diagnostics/00-baseline/E2_hybrid_decomposition.md`.
 - **E3 — edge cases + CLI parity**: empty-string queries crashed, the
   bridge had a circular import, and the gate-only contract was being
-  violated. Full report at `docs/diagnostics/E3_edge_cases.md`.
+  violated. Full report at `docs/diagnostics/00-baseline/E3_edge_cases.md`.
 - **E4 — cache + performance**: cold-start latency budget, cache signal
   staleness when the KB hash changed. Full report at
-  `docs/diagnostics/E4_cache_perf.md`.
+  `docs/diagnostics/00-baseline/E4_cache_perf.md`.
 - **E5 — 33-gate coverage**: only 1 sparse gate (`prediction_replay_gate`,
   1 KB entry), 4 honest-empty gates (infra/audit). No KB tag hygiene
   drift. Method A (empty query + gate filter) crashed on every gate —
-  the same bug E3 surfaced. Full report at `docs/diagnostics/E5_gate_coverage.md`.
+  the same bug E3 surfaced. Full report at `docs/diagnostics/00-baseline/E5_gate_coverage.md`.
 
 ### Wave 1 (F1-F5): code-bug fix wave
 
@@ -64,7 +64,7 @@ landed in `830ce4a`, the bridge circular-import + gate-only contract
 landed in `251003b`, and the package layout was rationalized into
 `retrieval/`, `index/`, `evals/`, and `core/` subpackages (`ce16bbe` →
 `921ac33`). F4 produced a re-tag proposal for two RAG-weak gates
-(`86cd21f`, see `docs/diagnostics/F4_kb_curation_proposal.md`). Wave 1
+(`86cd21f`, see `docs/diagnostics/00-baseline/F4_kb_curation_proposal.md`). Wave 1
 also planted the seed of the eval baseline by broadening test
 assertions (`da5fb14`, `cf7fc4b`) and adding regression tests that
 initially shipped under `xfail` markers (`4670991`) and were
@@ -78,24 +78,24 @@ for service-init latency budget (`3f93960`), and the `mlgg rag`
 orchestration subcommand wrapped `scripts/rag/query.py` (`875a88c`).
 H10 codified E1's 12 queries as `scenarios.json` (`e096b7c`), H2
 converted `TAG_OVERLAYS` from substring to whole-token matching
-(`b3a8c47`, proposal at `docs/diagnostics/h2_proposed_remediation.md`),
+(`b3a8c47`, proposal at `docs/diagnostics/00-baseline/h2_proposed_remediation.md`),
 and H19 ran a self-audit of the RAG → synthesis-LLM loop with
 RICH / WEAK / ZERO scenarios (full report at
-`docs/diagnostics/H19_rag_llm_loop_eval.md`). H19's findings shipped as
+`docs/diagnostics/00-baseline/H19_rag_llm_loop_eval.md`). H19's findings shipped as
 the weak-match hedge (`be9e2d0`) and same-paper marker (`7788b7f`).
 H14 re-ran E1 and found gate-anchored mode now hit P@5 = 0.792, +0.075
 over the E1 free-text baseline (full report at
-`docs/diagnostics/H14_eval_delta.md`). H17 proposed a CI drift gate
-for README stats (`docs/diagnostics/H17_ci_drift_gate_proposal.md`).
+`docs/diagnostics/00-baseline/H14_eval_delta.md`). H17 proposed a CI drift gate
+for README stats (`docs/diagnostics/00-baseline/H17_ci_drift_gate_proposal.md`).
 
 ### Wave 3 (G1-G10): post-Wave-2 followup wave
 
 G2 split the `reproducibility` keyword in the backfill map
-(`342e70b`, decision at `docs/diagnostics/G2_gate_taxonomy_decision.md`),
+(`342e70b`, decision at `docs/diagnostics/00-baseline/G2_gate_taxonomy_decision.md`),
 G3 hardened cache signals (`2339e64`), G8 found the BM25
 class-of-failures bug — a 2-character token filter was eating canonical
 codes like `MLGG-E01` (`c542240`, full diag at
-`docs/diagnostics/G8_bm25_diagnostic.md`), and G10 routed subprocess
+`docs/diagnostics/00-baseline/G8_bm25_diagnostic.md`), and G10 routed subprocess
 echo to stderr (`ee292c3`). Pre-push hook caught README drift locally
 (`2128a6a`).
 
@@ -107,7 +107,7 @@ harness was switched to default `--mode hybrid` to match production
 script (`run_eval.py`) was committed as single source of truth
 (`bbab235`). MMR floor was raised to 0.88 so MMR only penalizes
 near-duplicates rather than topical neighbors (`a5ada09`, W2 q9
-regression diag at `docs/diagnostics/W2_q9_regression_diagnosis.md`).
+regression diag at `docs/diagnostics/01-waves-02-08/W2_q9_regression_diagnosis.md`).
 The W3 BM25 IDF-overanchoring investigation concluded H14's alleged
 regressions were a measurement-system artifact, not a real regression
 — see "ghost regression" anti-pattern below.
@@ -128,30 +128,30 @@ Shipped the off-MLGG-modality denylist hedge (`bb5cbaa`, W7P2
 ships-W1) which short-circuits queries that BGE happily embeds but
 that have nothing to do with ML governance ("music", "sailing",
 "woodworking" probes). Off-scope ROI rationale at
-`docs/diagnostics/W6W1_off_scope_roi.md`; external-validation KB
-enrichment notes at `docs/diagnostics/W6W2_external_validation_kb_enrichment.md`.
+`docs/diagnostics/01-waves-02-08/W6W1_off_scope_roi.md`; external-validation KB
+enrichment notes at `docs/diagnostics/01-waves-02-08/W6W2_external_validation_kb_enrichment.md`.
 
 ### Wave 7 (W1-W10 + P-track): audits + remaining cleanup
 
 W7-P1 found 19 of 30 scenarios returning zero hits — 15 were silently
 dropped by `run_eval.py` because they lacked a `query_text` field and
 the harness short-circuited empty queries before hitting retrieval
-(`976218a`, diag `docs/diagnostics/W7P1_zero_hit_diagnosis.md`). Fix:
+(`976218a`, diag `docs/diagnostics/01-waves-02-08/W7P1_zero_hit_diagnosis.md`). Fix:
 synthesize query from gate + failure codes when missing, matching the
 `gate_rag_bridge._synthesize_query` production path. W7-P4 audited
 tag overlap across all 49 canonical patterns and found 45 of 49 DEAD
 (<5% of within-CP pairs share even one tag), full results at
-`docs/diagnostics/W7P4_all_cp_fragmentation.md`. W7-P0 lowered the
+`docs/diagnostics/01-waves-02-08/W7P4_all_cp_fragmentation.md`. W7-P0 lowered the
 `tag_overlap` threshold to >=1 shared as a partial mitigation
 (`9e6391c`); full architectural deliberation chain at
-`docs/diagnostics/W7P0_tag_overlap_arch.md` plus the C1/C3/baseline/final
+`docs/diagnostics/01-waves-02-08/W7P0_tag_overlap_arch.md` plus the C1/C3/baseline/final
 variant series. W7-P6 root-caused the fragmentation as 89.5% singleton
-tags (`docs/diagnostics/W7P6_singleton_tags_audit.md`). W7-P7 re-ran
-E2 against the fixed metric layer (`docs/diagnostics/W7P7_e2_redo.md`).
+tags (`docs/diagnostics/01-waves-02-08/W7P6_singleton_tags_audit.md`). W7-P7 re-ran
+E2 against the fixed metric layer (`docs/diagnostics/01-waves-02-08/W7P7_e2_redo.md`).
 W7-P8 covered defensive branches in `gate_rag_bridge` (`7e9596d`,
-coverage audit at `docs/diagnostics/W7P8_rag_coverage_audit.md`),
+coverage audit at `docs/diagnostics/01-waves-02-08/W7P8_rag_coverage_audit.md`),
 W7-P9 routed `validate` status messages to stderr (`9127345`,
-stream audit at `docs/diagnostics/W7P9_mlgg_stream_audit.md`), and
+stream audit at `docs/diagnostics/01-waves-02-08/W7P9_mlgg_stream_audit.md`), and
 W7-P5 re-generated the post-Wave-5 baseline after the W7-P1
 query-synthesis fix (`889b0ec`).
 
@@ -163,7 +163,7 @@ the original 7-wave overview (commit `2c89259`); Wave 9 D1 (this
 edit) split that overview into `docs/ARCHITECTURE.md` (durable
 maintainer reference) and this retrospective. W8-W10 audited disease-KB
 provenance and flagged the LLM-generated entries that need clinical
-review (`docs/diagnostics/W8W10_disease_kb_provenance_audit.md`).
+review (`docs/diagnostics/01-waves-02-08/W8W10_disease_kb_provenance_audit.md`).
 
 ## Process learnings (5 anti-patterns + mitigations)
 

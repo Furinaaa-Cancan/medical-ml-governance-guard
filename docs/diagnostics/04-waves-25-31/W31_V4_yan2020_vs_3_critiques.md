@@ -25,9 +25,9 @@ Intelligence, 2020):
    (Cited as "Vasey" in earlier project memory.)
 
 **Cross-refs**:
-- `docs/diagnostics/W25_hybrid_phase1_case1_yan2020_covid.md` — the
+- `docs/diagnostics/04-waves-25-31/W25_hybrid_phase1_case1_yan2020_covid.md` — the
   original W25 audit on Yan (metadata-derived GT, pre-W31 prompt)
-- `docs/diagnostics/W31_V3_iacobescu_blind_vs_eltawil_critique.md` —
+- `docs/diagnostics/04-waves-25-31/W31_V3_iacobescu_blind_vs_eltawil_critique.md` —
   the N=1 non-circular case from earlier today (80% recall)
 
 ---

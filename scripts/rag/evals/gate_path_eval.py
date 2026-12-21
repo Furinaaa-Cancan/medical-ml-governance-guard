@@ -20,8 +20,8 @@ over-states what a gate failure actually surfaces in a JSON report's
 Track A closes that measurement gap: it drives the real gate retriever over
 the SAME 36 labeled cases (L01–L36) the hybrid ``mean_labeled_P@5`` uses, with
 the SAME ground-truth relevance labels, and reports the gate-path P@5
-side-by-side with the recorded hybrid P@5. The delta is the honest cost of the
-gate path's BM25-only-no-query design.
+side-by-side with the recorded hybrid P@5. The gap reflects both retrieval
+differences and incomplete judgments for items outside the offline pool.
 
 FAITHFULNESS CONTRACT (must mirror _gate_framework.build_report_envelope)
 -------------------------------------------------------------------------
@@ -211,6 +211,10 @@ def evaluate_case(case: Dict[str, Any], *, top_k: int = TOP_K) -> Dict[str, Any]
     warning_codes = list(case.get("warning_codes", []) or [])  # absent today
 
     relevant = relevant_ids_for(case)
+    judged = {
+        entry["concern_id"] for entry in case.get("top5_at_label_time", []) or []
+        if entry.get("concern_id") and isinstance(entry.get("relevant"), bool)
+    }
     off_scope = len(case.get("top5_at_label_time", []) or []) == 0
 
     results = gate_path_retrieve(
@@ -221,6 +225,11 @@ def evaluate_case(case: Dict[str, Any], *, top_k: int = TOP_K) -> Dict[str, Any]
         {r.get("_retrieval_mode") for r in results if r.get("_retrieval_mode")}
     )
 
+    if not all(returned_ids) or len(set(returned_ids)) != len(returned_ids):
+        raise ValueError(f"{case_id}: missing or duplicate concern IDs")
+    # Historical labels cover only the original hybrid pool. Absence from
+    # that pool is unknown, except for explicit off-scope negative controls.
+    unjudged = [] if off_scope else sorted(set(returned_ids) - judged)
     n_relevant_in_topk = sum(1 for cid in returned_ids if cid in relevant)
     # Fixed /top_k denominator (matches the labeled file's p_at_5 convention).
     gate_p_at_5 = n_relevant_in_topk / top_k
@@ -240,6 +249,8 @@ def evaluate_case(case: Dict[str, Any], *, top_k: int = TOP_K) -> Dict[str, Any]
         "off_scope": off_scope,
         "n_relevant_labeled": len(relevant),
         "n_returned": len(returned_ids),
+        "unjudged_ids": unjudged,
+        "n_unjudged": len(unjudged),
         "n_relevant_in_topk": n_relevant_in_topk,
         "gate_path_p_at_5": round(gate_p_at_5, 3),
         "recorded_hybrid_p_at_5": recorded_hybrid_p_at_5,
@@ -254,6 +265,8 @@ def aggregate(per_case: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Macro-average gate-path P@5 and the recorded-hybrid P@5 over all cases."""
     n = len(per_case)
     gate_vals = [c["gate_path_p_at_5"] for c in per_case]
+    returned = sum(c["n_returned"] for c in per_case)
+    unjudged = sum(c["n_unjudged"] for c in per_case)
     hybrid_vals = [
         c["recorded_hybrid_p_at_5"]
         for c in per_case
@@ -267,14 +280,21 @@ def aggregate(per_case: List[Dict[str, Any]]) -> Dict[str, Any]:
     n_severity_fallback = sum(
         1 for c in per_case if "severity_fallback" in c["gate_path_retrieval_modes"]
     )
-    # Off-scope regression guard: off-scope cases must return P@5 == 0.
+    # Off-scope regression guard: empty label pools cannot detect false hits via P@5.
     off_scope_violations = [
         c["id"]
         for c in per_case
-        if c["off_scope"] and c["gate_path_p_at_5"] > 0.0
+        if c["off_scope"] and c["n_returned"] > 0
     ]
     return {
         "n_cases": n,
+        "n_returned": returned,
+        "n_unjudged": unjudged,
+        "judged_fraction": round((returned - unjudged) / returned, 3) if returned else None,
+        "optimistic_gate_path_p_at_5": (
+            round((sum(c["n_relevant_in_topk"] for c in per_case) + unjudged) / (TOP_K * n), 3)
+            if n else None
+        ),
         "mean_gate_path_p_at_5": (
             round(sum(gate_vals) / n, 3) if n else None
         ),
@@ -291,13 +311,15 @@ def aggregate(per_case: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def run(labeled_path: Path, *, top_k: int = TOP_K) -> Dict[str, Any]:
     """Run Track A over the labeled set; return the full result dict."""
+    if top_k != TOP_K:
+        raise ValueError("This paired P@5 benchmark requires k=5 to match the frozen hybrid scores.")
     cases = load_labeled_queries(labeled_path)
     per_case = [evaluate_case(c, top_k=top_k) for c in cases]
     return {
         "schema_version": "gate-path-p5-v1",
         "track": "A — shipping gate retriever (BM25-only, no query_text)",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "labeled_source": str(labeled_path),
+        "labeled_source": labeled_path.name,
         "retriever": (
             "scripts.rag.retrieval.bm25.retrieve_for_failure "
             "(via build_report_envelope-faithful 2-stage path)"
@@ -305,7 +327,7 @@ def run(labeled_path: Path, *, top_k: int = TOP_K) -> Dict[str, Any]:
         "top_k": top_k,
         "caveat": (
             "Relevance labels are LLM self-eval (Opus 4.7, same model family "
-            "as the retriever). ABSOLUTE gate-path P@5 is an optimistic "
+            "as the original evaluator). Gate-path P@5 is a pooled-label "
             "self-eval estimate, NOT publication-grade. Honest contribution is "
             "the gate-vs-offline DELTA on a fixed label set. See "
             "labeled_precision_at_5.json:circularity_warning and "
@@ -341,7 +363,7 @@ def _print_summary(result: Dict[str, Any]) -> None:
     )
     if agg["off_scope_p_at_5_violations"]:
         print(
-            "  WARNING off-scope P@5>0 (false-positive regression): "
+            "  WARNING off-scope results (false-positive regression): "
             + ", ".join(agg["off_scope_p_at_5_violations"])
         )
     print("=" * 70)
@@ -367,7 +389,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--top-k",
         type=int,
         default=TOP_K,
-        help="Top-K to retrieve and the P@K denominator (default 5).",
+        choices=[TOP_K], help="Fixed at 5 for comparison with the frozen hybrid labels.",
     )
     return p
 

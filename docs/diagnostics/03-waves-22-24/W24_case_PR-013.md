@@ -71,7 +71,7 @@ For this paper, MLGG correctly latched onto the two MEDIUM concerns the reviewer
 
 ## Comparison to W23-D2 number
 
-**W23-D2 per-paper F1 not committed to `main` as of this run** — `docs/diagnostics/W23_D3_real_power.md` flags D2 as "not yet on `main` (no `W23_D2_*` commit, no `/tmp/W23_D2_*.json`)" and is operating on a seeded stub of 5 random F1 values rather than real data. There is therefore no pre-fix PR-013 F1 in the diagnostics tree to compare against. What we can say:
+**W23-D2 per-paper F1 not committed to `main` as of this run** — `docs/diagnostics/03-waves-22-24/W23_D3_real_power.md` flags D2 as "not yet on `main` (no `W23_D2_*` commit, no `/tmp/W23_D2_*.json`)" and is operating on a seeded stub of 5 random F1 values rather than real data. There is therefore no pre-fix PR-013 F1 in the diagnostics tree to compare against. What we can say:
 
 - **W24 post-fix F1 (this run): 0.192** with 3 exact_code matches out of 6 concerns.
 - **Without the 67f7492 fix**, every match in this paper would have collapsed to either `category` (diagnostic-only, doesn't count) or `none`, because pre-fix `_concern_to_flag` emitted `concern.get("concern_id")` (e.g. `PR-019-C02`) as `code`, and no reviewer `mlgg_gates` list contains that. Expected pre-fix F1 ≈ 0.0 (0 matches × MEDIUM/LOW = 0 wTP; the 6 concerns yield wFN = 1+2+2+1+1+0.5 ≈ 7.5; same 17.0 wFP).

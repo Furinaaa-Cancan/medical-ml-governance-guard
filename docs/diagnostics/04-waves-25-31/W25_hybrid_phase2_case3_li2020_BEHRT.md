@@ -1,7 +1,7 @@
 # W25 Hybrid Phase 2 — Case 3: Li et al. 2020 (Scientific Reports, BEHRT EHR Transformer)
 
 **Phase**: Hybrid v1 validation, Phase 2 case study #3 of 7
-**Spec**: `references/benchmark/hybrid_v1_spec.md` (commit `201eef1`); template = `docs/diagnostics/W25_hybrid_phase1_case1_yan2020_covid.md` (commit `db1d7e0`).
+**Spec**: `references/benchmark/hybrid_v1_spec.md` (commit `201eef1`); template = `docs/diagnostics/04-waves-25-31/W25_hybrid_phase1_case1_yan2020_covid.md` (commit `db1d7e0`).
 **Target paper**: Li Y, Rao S, Solares JRA et al. *BEHRT: Transformer for Electronic Health Records.* Scientific Reports 10, 7155 (2020). DOI `10.1038/s41598-020-62922-y`. PMID 32273507.
 **Code under test**: https://github.com/deepmedicine/BEHRT (cloned `/tmp/W25_p2_behrt`, 21 source files, 663 LoC `.py` + 4 `.ipynb`).
 **Date**: 2026-05-17

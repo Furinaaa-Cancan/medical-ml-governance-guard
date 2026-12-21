@@ -120,6 +120,30 @@ gate-vs-offline **delta** on a fixed label set, not a publication-grade number.
 (NB: the prior 0.494 cell was the α=0.45 production-grid value; the 0.639 here
 is the as-labeled `labeled_precision_at_5.json` mean over L01–L36.)
 
+### 6. Judgment coverage and independent review (#29)
+
+Reproduce the [frozen gate replay](gate_path_precision_at_5_v1.json) from the
+repository root with `python scripts/rag/evals/gate_path_eval.py`. Compare inputs,
+returned IDs and aggregates, ignoring the generation timestamp. The denominator
+is always five per case, including empty returns. The stored hybrid comparison
+is only defined at five.
+
+The replay returned 115 candidates across 36 cases. Only 67 (58.3%) had
+judgments in the original pool. Of those, 44 were marked relevant. The other
+48 returned candidates are **unjudged**. With the existing labels fixed,
+crediting none gives 44/180 = 0.244 and crediting all gives 92/180 = 0.511.
+These are sensitivity bounds, not confidence intervals. Neither validates
+the model-generated labels. The original pool favors the offline retriever.
+
+For independent review, freeze both ranked lists before labeling. Pool and
+deduplicate by case and concern ID. Shuffle each case and hide the rank,
+retriever, scores and previous labels. Give two independent domain reviewers
+the failure context, concern text and a shared rubric. Mark relevant only if
+the concern describes the specific failure mechanism. Record a rationale,
+adjudicate disagreements with a third reviewer and retain all votes.
+Include negative controls and empty cases. Publish paired P@5 only after
+all pooled items have final judgments. Keep this evaluation set out of tuning.
+
 ## Open questions (decide before W15)
 
 1. **Who owns this contract?** Currently unassigned. Without an owner the

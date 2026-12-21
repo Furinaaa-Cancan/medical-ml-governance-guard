@@ -36,7 +36,7 @@ If `off ≈ primed`, RAG NC KB adds zero marginal value on GLM7 → retire. If `
 
 **Cross-refs**:
 - Architecture rationale → today's GLM7 controlled experiment (this session, agent vs MLGG vs human read).
-- W28-V1 Johnson 2017 replay → `docs/diagnostics/W28_V1_johnson2017_w26r1_w27r1_replay.md`.
+- W28-V1 Johnson 2017 replay → `docs/diagnostics/04-waves-25-31/W28_V1_johnson2017_w26r1_w27r1_replay.md`.
 - Two-product-line framing → `docs/PRODUCTS.md`.
 
 ---

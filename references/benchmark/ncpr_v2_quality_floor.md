@@ -71,7 +71,7 @@ re-evaluate the paper.
 Contract:
 
 - **Input**: `references/case-studies/peer-review-kb.json` (full pool) and
-  the W23-A1 PDF inventory (`docs/diagnostics/W23_A1_pdf_inventory.md`).
+  the W23-A1 PDF inventory (`docs/diagnostics/03-waves-22-24/W23_A1_pdf_inventory.md`).
 - **Per-paper score**: 1 point per paper-level criterion satisfied (max 7).
   Threshold: **score == 7** (all criteria; no partial credit at premium tier).
 - **Per-concern score**: 1 point per concern-level criterion satisfied

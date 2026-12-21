@@ -35,6 +35,7 @@ register_remediations({
     "invalid_claim_tier": "claim_tier_target must be one of: leakage-audited, publication-grade.",
     "split_path_missing": "Declared split path does not exist on disk. Verify file paths.",
     "metric_not_finite": "actual_primary_metric must be a finite number.",
+    "invalid_temporal_feature_cols": "Provide a list of timestamp column names distinct from the prediction index.",
     "invalid_context": "context field must be an object when provided.",
 })
 
@@ -3088,6 +3089,16 @@ def main() -> int:
         value = must_be_non_empty_str(request, key, failures)
         if value is not None:
             normalized[key] = value
+
+    if "temporal_feature_cols" in request:
+        cols = request["temporal_feature_cols"]
+        index = normalized.get("index_time_col")
+        if (not isinstance(cols, list) or not cols or index in {None, "_no_time_column", "__no_time_column"}
+                or any(not isinstance(c, str) or not c.strip() or "," in c or c.strip() == index for c in cols)):
+            add_issue(failures, "invalid_temporal_feature_cols",
+                      "Declare a nonempty list of timestamp column names distinct from index_time_col.", {})
+        else:
+            normalized["temporal_feature_cols"] = list(dict.fromkeys(c.strip() for c in cols))
 
     claim_tier = normalized.get("claim_tier_target")
     if claim_tier and claim_tier not in ALLOWED_CLAIM_TIERS:

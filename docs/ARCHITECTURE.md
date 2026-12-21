@@ -3,7 +3,7 @@
 **Status**: durable maintainer reference. Updated as the system evolves.
 **Companion docs**:
 - `docs/RAG_TROUBLESHOOTING.md` — symptom → fix mapping
-- `docs/RAG_WAVE_1_TO_8_RETRO.md` — frozen wave-by-wave retrospective
+- `docs/retrieval/RAG_WAVE_1_TO_8_RETRO.md` — frozen wave-by-wave retrospective
 - `docs/KB_TAG_STYLE_GUIDE.md` — tag conventions
 - `docs/diagnostics/` — load-bearing forensic diagnoses cited by retro
 
@@ -122,12 +122,12 @@ synthesis LLM would confidently cite irrelevant KB entries.
 
 ### 1. `tag_overlap` signal mostly dead
 
-`docs/diagnostics/W7P4_all_cp_fragmentation.md` audit: 45 of 49
+`docs/diagnostics/01-waves-02-08/W7P4_all_cp_fragmentation.md` audit: 45 of 49
 canonical patterns DEAD (<5% of within-CP pairs share even one tag),
 4 DEGRADED, 0 HEALTHY. W7-P0 lowered the threshold to >=1 shared as
 a workaround but the gain was modest.
 
-Root cause (`docs/diagnostics/W7P6_singleton_tags_audit.md`): 89.5% of
+Root cause (`docs/diagnostics/01-waves-02-08/W7P6_singleton_tags_audit.md`): 89.5% of
 tags are singletons (each appears on exactly one concern), so within-CP
 pairs almost never overlap.
 
@@ -151,12 +151,12 @@ remains.
 
 **Backlog**: build a query-driven harness that runs the free-text use
 case as a first-class citizen, with its own labeled precision target.
-See `docs/diagnostics/W7P1_zero_hit_diagnosis.md`.
+See `docs/diagnostics/01-waves-02-08/W7P1_zero_hit_diagnosis.md`.
 
 ### 3. Eval-metric selection
 
 `tag_precision@K` actively rewards "stay in cluster" behavior that
-fights MMR diversification (`docs/diagnostics/W7P7_e2_redo.md`).
+fights MMR diversification (`docs/diagnostics/01-waves-02-08/W7P7_e2_redo.md`).
 `hit@K` is now primary; `coverage_rate` companion guards against
 ghost improvement. 19 of 30 zero-hit scenarios were fixed by W7-P1's
 query-synthesis fallback.
@@ -168,7 +168,7 @@ post-Wave-5 baseline as the system evolves.
 ### 4. KB provenance (LLM-generated content)
 
 The disease KB and parts of the concern KB are LLM-synthesized
-(`docs/diagnostics/W8W10_disease_kb_provenance_audit.md`). Before
+(`docs/diagnostics/01-waves-02-08/W8W10_disease_kb_provenance_audit.md`). Before
 publication-grade claims rely on KB content, every entry needs:
 (a) clinical review by a domain expert, (b) a guideline citation
 chain that traces back to TRIPOD+AI 2024 / PROBAST+AI 2025 / a

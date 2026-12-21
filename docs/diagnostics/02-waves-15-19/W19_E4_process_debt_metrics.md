@@ -1,7 +1,7 @@
 # W19-E4 — PROCESS_DEBT.md PD-01~04 Quantitative Metrics
 
 **Date**: 2026-05-17  **Wave**: 19 strict-review (FINAL)  **Mode**: READ-ONLY
-**Inputs**: `docs/PROCESS_DEBT.md`, `git stash list`, `git log --all` (1390 commits), `docs/diagnostics/W{10..18}_*.md`, `docs/RAG_WAVE_9_TO_12_RETRO.md`.
+**Inputs**: `docs/PROCESS_DEBT.md`, `git stash list`, `git log --all` (1390 commits), `docs/diagnostics/W{10..18}_*.md`, `docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md`.
 **Raw metrics**: `/tmp/W19_E4_metrics.json`.
 
 ## PD-01: stash-as-concurrency-primitive

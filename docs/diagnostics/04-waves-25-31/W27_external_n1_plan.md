@@ -2,7 +2,7 @@
 
 **Status**: Planning. Awaits USER ACTION (supply Quanjel critique PDF/DOI) before execution.
 **Wave**: W27 — transition from "improve answer keys" to "improve the system" with externally-pre-registered ground truth.
-**Cross-refs**: `docs/diagnostics/W25_hybrid_phase1_case1_yan2020_covid.md` (commit `db1d7e0`), `docs/diagnostics/W25_hybrid_aggregate.md` (commit `91cba4c`), `references/benchmark/hybrid_v1_spec.md` §Amendment 2.
+**Cross-refs**: `docs/diagnostics/04-waves-25-31/W25_hybrid_phase1_case1_yan2020_covid.md` (commit `db1d7e0`), `docs/diagnostics/04-waves-25-31/W25_hybrid_aggregate.md` (commit `91cba4c`), `references/benchmark/hybrid_v1_spec.md` §Amendment 2.
 
 ---
 

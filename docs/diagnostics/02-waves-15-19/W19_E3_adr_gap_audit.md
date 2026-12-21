@@ -82,7 +82,7 @@ Suggested order of authoring (smallest blast radius last):
 
 ## 7. Methodology + caveats
 
-- Inspected: `docs/adr/000{1-4}.md`, `docs/ARCHITECTURE.md`, `docs/RAG_WAVE_1_TO_8_RETRO.md`, `docs/RAG_WAVE_9_TO_12_RETRO.md`, `docs/PROCESS_DEBT.md`, `CLAUDE.md`, `SKILL.md`, 50 diagnostics under `docs/diagnostics/`, recent 150 commits.
+- Inspected: `docs/adr/000{1-4}.md`, `docs/ARCHITECTURE.md`, `docs/retrieval/RAG_WAVE_1_TO_8_RETRO.md`, `docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md`, `docs/PROCESS_DEBT.md`, `CLAUDE.md`, `SKILL.md`, 50 diagnostics under `docs/diagnostics/`, recent 150 commits.
 - Did NOT inspect: every gate source file (would have produced more candidates but at the cost of scope creep — the top-5 list is already large enough to action).
 - A "candidate" was promoted to "ADR-shaped" only if the decision was both durable (will outlive 5+ waves) and load-bearing (changing it would break a contract or invalidate published results).
 - This audit is itself the kind of artifact an ADR would replace: it lists decisions but does not bind them. Wave-N+ should write the ADRs, not extend this audit.

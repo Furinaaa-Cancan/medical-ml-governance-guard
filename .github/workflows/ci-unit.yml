@@ -11,10 +11,7 @@ on:
 jobs:
   unit:
     runs-on: ubuntu-latest
-    # The serial unit suite runs ~14-20 min; 20 was a thin margin that
-    # slow/contended runners (esp. 3.10/3.11) tripped intermittently. 30 gives
-    # headroom. (A faster fix — pytest-xdist `-n auto` — is deferred: needs a
-    # parallel-safety audit of tests that touch cwd/shared paths.)
+    # Keep the original timeout while the split suite runs across all versions.
     timeout-minutes: 30
     strategy:
       matrix:
@@ -35,7 +32,7 @@ jobs:
           # corresponding model families (imblearn → test_train_select_evaluate
           # imbalanced estimators; shap → shap_interpretability_gate tests).
           python3 -m pip install -r requirements-optional.txt
-          python3 -m pip install pytest pytest-cov ruff hypothesis
+          python3 -m pip install pytest pytest-cov pytest-xdist ruff hypothesis
           # Install mlgg-lint as an editable package so its CLI is on PATH.
           python3 -m pip install -e plugin/
 
@@ -53,17 +50,20 @@ jobs:
           python3 -m mlgg_lint check plugin/mlgg_lint/ --exit-code
 
       - name: Unit tests (exclude slow)
+        shell: bash
+        env:
+          OMP_NUM_THREADS: "1"
+          MKL_NUM_THREADS: "1"
+          OPENBLAS_NUM_THREADS: "1"
+          TOKENIZERS_PARALLELISM: "false"
         run: |
-          # Coverage threshold acts as a ratchet — prevents regressions
-          # without hiding the existing gap. scripts/orchestration/* CLI
-          # wrappers, scripts/diagnostics/web UI, and some reporting paths
-          # are intentionally under-covered at unit level; they are
-          # exercised by ci-extended / benchmark suites instead.
-          # Dropped 45 → 40 on 2026-05-13: corpus-expansion wave (commits
-          # 11a6f9a … f7e4dbf) added new scripts/diagnostics/* without
-          # tests, pulling overall coverage to 43%. Raise this threshold
-          # when targeted suites close the gap.
-          python3 -m pytest tests/ -m "not slow" --tb=short -q \
+          # #30: run dense-index users and CPU-heavy subprocesses before
+          # starting workers. Derive exclusions from the same file list.
+          serial=(tests/test_rag_*.py tests/test_mlgg_rag_subcommand.py tests/test_harness_fail_loud.py)
+          common=(-m "not slow" --tb=short -q --cov=scripts)
+          python3 -m pytest "${serial[@]}" "${common[@]}" --cov-report=
+          python3 -m pytest tests/ "${common[@]}" -n 2 --dist loadfile \
+            "${serial[@]/#/--ignore=}" \
             --ignore=tests/test_onboarding_smoke.py \
             --ignore=tests/test_play_smoke.py \
-            --cov=scripts --cov-report=term-missing --cov-fail-under=40
+            --cov-append --cov-report=term-missing --cov-fail-under=40

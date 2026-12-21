@@ -1593,12 +1593,14 @@ The AI will automatically:
 | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) | Hook setup, pre-commit, pre-push | Contributors |
 | [`docs/RAG_TROUBLESHOOTING.md`](docs/RAG_TROUBLESHOOTING.md) | Common errors + cold-start + 4 weak dimensions | RAG users |
 | [`docs/KB_TAG_STYLE_GUIDE.md`](docs/KB_TAG_STYLE_GUIDE.md) | KB tag vocabulary conventions | KB editors |
-| [`docs/RAG_WAVE_1_TO_8_RETRO.md`](docs/RAG_WAVE_1_TO_8_RETRO.md) | 8-wave RAG optimization retrospective + 5 anti-patterns | Historians |
-| [`docs/RAG_WAVE_9_TO_12_RETRO.md`](docs/RAG_WAVE_9_TO_12_RETRO.md) | RAG Wave 9-12 retrospective (dilutor discovery + fix path) | Historians |
+| [`docs/retrieval/RAG_WAVE_1_TO_8_RETRO.md`](docs/retrieval/RAG_WAVE_1_TO_8_RETRO.md) | 8-wave RAG optimization retrospective + 5 anti-patterns | Historians |
+| [`docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md`](docs/retrieval/RAG_WAVE_9_TO_12_RETRO.md) | RAG Wave 9-12 retrospective (dilutor discovery + fix path) | Historians |
 | [`docs/PROCESS_DEBT.md`](docs/PROCESS_DEBT.md) | Project-level process debt (PD-01..PD-04: stash debt / sibling fix-forward / virtual-wave / ghost regression) | Orchestrator / Maintainers |
 | [`docs/BENCHMARK_OVERVIEW.md`](docs/BENCHMARK_OVERVIEW.md) | Two-benchmark map: MLGG-Bench (RAG component, 305 scenarios) vs NCPR-Bench (end-to-end system, 30 papers) | Tuners / Evaluators |
 | [`docs/PRODUCTS.md`](docs/PRODUCTS.md) | Two product lines (governance Mode A vs review Mode B/C): boundary, CLI groups, benchmark / GT / drift contrasts (W28-S0) | Decision-makers / New contributors |
 | [`docs/adr/`](docs/adr/) | Architecture Decision Records (ADR 0001: `_mmr_breakdown` SHIP decision) | Designers |
+| [Retrieval findings](docs/retrieval/RAG_PATH_FINDINGS.md) · [Investigation plan](docs/retrieval/RAG_PATH_INVESTIGATION_GOAL.md) | Gate BM25 and offline evaluation | Maintainers |
+| [Feature availability](docs/reference/temporal-features.md) | Opt-in row-level timestamp checks | Data auditors |
 | [`docs/reference/GATES.md`](docs/reference/GATES.md) | 33-gate complete reference | International reference |
 | [`docs/reference/LINT_RULES.md`](docs/reference/LINT_RULES.md) | R001-R030 lint reference | International reference |
 | [`docs/reference/DATASETS.md`](docs/reference/DATASETS.md) | 16 medical datasets | International reference |
